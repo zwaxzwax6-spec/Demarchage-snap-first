@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Vendre sur Snap — FIRST</title>
+<style>
+  :root{
+    --bg-0:#06070b;--bg-1:#0b0d14;
+    --text:#f5f5f7;--text-2:rgba(235,235,242,.66);--text-3:rgba(235,235,242,.40);
+    --glass:rgba(255,255,255,.055);--glass-2:rgba(255,255,255,.085);--glass-strong:rgba(255,255,255,.11);
+    --edge:rgba(255,255,255,.10);--edge-2:rgba(255,255,255,.18);
+    --accent:#8ab4ff;--accent-soft:rgba(138,180,255,.16);--warm:#ffd472;
+    --radius:26px;--radius-sm:16px;
+    --shadow:0 24px 60px -20px rgba(0,0,0,.7),0 8px 24px -12px rgba(0,0,0,.5);
+    --maxw:840px;
+    --sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html.js .reveal{opacity:0;transform:translateY(18px)}
+  html.js .reveal.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+
+  body{font-family:var(--sf);background:var(--bg-0);color:var(--text);line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh;overflow-x:hidden;position:relative}
+  body::before{content:"";position:fixed;inset:-20% -10% -10% -10%;z-index:-2;
+    background:
+      radial-gradient(48% 42% at 16% 8%,rgba(86,124,255,.22),transparent 70%),
+      radial-gradient(44% 40% at 88% 14%,rgba(150,96,255,.15),transparent 70%),
+      radial-gradient(60% 50% at 72% 96%,rgba(255,196,92,.08),transparent 72%),
+      linear-gradient(180deg,var(--bg-1),var(--bg-0) 60%);
+    filter:saturate(120%);animation:drift 42s ease-in-out infinite alternate}
+  @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-2%,1.5%,0) scale(1.06)}}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.04;mix-blend-mode:soft-light;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  header.bar{position:sticky;top:0;z-index:50;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);background:rgba(10,12,18,.55);border-bottom:1px solid var(--edge);padding:14px clamp(18px,5vw,40px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .bar .mark{display:flex;align-items:center;gap:11px;font-weight:600;font-size:15px;letter-spacing:-.02em}
+  .bar .dot{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--warm));box-shadow:0 0 14px rgba(255,212,114,.7)}
+  .bar .tag{font-size:12.5px;color:var(--text-3);font-weight:500;letter-spacing:.02em}
+
+  main{max-width:var(--maxw);margin:0 auto;padding:clamp(40px,7vw,84px) clamp(18px,5vw,40px) 120px}
+  section{margin-top:clamp(40px,7vw,72px)}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,var(--accent),transparent)}
+  h2{font-size:clamp(24px,4.4vw,33px);font-weight:600;letter-spacing:-.03em;line-height:1.15}
+  .sub{color:var(--text-2);margin-top:10px;font-size:15.5px;max-width:62ch}
+
+  .hero{margin-top:clamp(20px,4vw,40px)}
+  .hero h1{font-size:clamp(34px,7vw,58px);font-weight:700;letter-spacing:-.04em;line-height:1.04;background:linear-gradient(180deg,#fff 30%,rgba(245,245,247,.62));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .first{background:linear-gradient(120deg,var(--warm),#fff 60%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .ethos{margin-top:22px;font-size:clamp(16px,2.6vw,19px);color:var(--text-2);font-weight:400;max-width:56ch;line-height:1.55}
+  .hero .meta{margin-top:26px;display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--text-3);padding:8px 15px;border:1px solid var(--edge);border-radius:100px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .hero .meta b{color:var(--text-2);font-weight:500}
+
+  .card{position:relative;background:var(--glass);border:1px solid var(--edge);border-radius:var(--radius);padding:clamp(22px,4vw,34px);backdrop-filter:blur(40px) saturate(160%);-webkit-backdrop-filter:blur(40px) saturate(160%);box-shadow:var(--shadow);overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 32%);opacity:.7}
+  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+  .card>*{position:relative}
+
+  .princ{display:grid;gap:2px;counter-reset:p}
+  .princ li{list-style:none;display:flex;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .princ li:last-child{border-bottom:none}
+  .princ li::before{counter-increment:p;content:counter(p);flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid rgba(138,180,255,.28)}
+  .princ b{font-weight:600;color:var(--text)}
+  .princ p{color:var(--text-2);font-size:15px}
+  .princ .t{font-size:15.5px}
+
+  .sig{display:grid;gap:14px;margin-top:4px}
+  .sig .row{display:flex;gap:14px;align-items:flex-start}
+  .sig .num{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--bg-0);background:var(--accent);padding:3px 9px;border-radius:8px;margin-top:2px}
+  .sig b{font-weight:600}.sig span{color:var(--text-2)}
+  .neg{margin-top:22px;padding:16px 18px;border-radius:var(--radius-sm);background:rgba(255,90,90,.06);border:1px solid rgba(255,120,120,.16);font-size:14.5px;color:var(--text-2)}
+  .neg b{color:#ff9a9a;font-weight:600}
+
+  .thread{display:flex;flex-direction:column;gap:9px}
+  .phase-div{align-self:center;margin:20px 0 6px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);padding:6px 14px;border-radius:100px;background:var(--glass);border:1px solid var(--edge)}
+  .phase-div:first-child{margin-top:0}
+  .bubble{max-width:82%;padding:12px 16px;border-radius:20px;font-size:14.5px;line-height:1.5;position:relative}
+  .bubble.out{align-self:flex-end;background:linear-gradient(160deg,rgba(138,180,255,.20),rgba(138,180,255,.07));border:1px solid rgba(138,180,255,.30);border-bottom-right-radius:7px;color:#fff;padding-right:46px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+  .bubble.in{align-self:flex-start;background:rgba(255,255,255,.05);border:1px solid var(--edge);border-bottom-left-radius:7px;color:var(--text-2)}
+  .snapchip{align-self:flex-end;font-size:12px;color:var(--text-3);background:rgba(255,255,255,.03);border:1px dashed var(--edge-2);border-radius:11px;padding:7px 12px;max-width:82%}
+  .hint{align-self:stretch;font-size:12.5px;color:var(--text-3);font-style:italic;padding:6px 2px;margin-top:2px}
+  .thread-note{margin-top:20px;font-size:13px;color:var(--text-2);padding:13px 16px;border-radius:12px;background:rgba(138,180,255,.06);border-left:2px solid var(--accent)}
+
+  /* voice note bubble */
+  .bubble.voice{align-self:flex-end;background:linear-gradient(160deg,rgba(255,212,114,.16),rgba(255,212,114,.05));border:1px solid rgba(255,212,114,.28);border-bottom-right-radius:7px;color:#fff;padding-right:46px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);max-width:88%}
+  .voice .vhead{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .voice .vplay{width:24px;height:24px;border-radius:50%;background:rgba(255,212,114,.28);display:grid;place-items:center;font-size:9px;color:#fff;flex:0 0 auto}
+  .voice .vbar{flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(255,212,114,.6),rgba(255,255,255,.18))}
+  .voice .vdur{font-size:11.5px;font-weight:600;color:var(--warm);flex:0 0 auto}
+  .voice .txt{font-size:13.5px;font-style:italic;color:rgba(255,255,255,.86);line-height:1.5;display:block}
+
+  .copy{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:9px;cursor:pointer;display:grid;place-items:center;background:var(--glass-2);border:1px solid var(--edge-2);color:var(--text-2);transition:background .2s,color .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+  .copy:hover{background:var(--accent-soft);color:var(--accent);border-color:rgba(138,180,255,.4)}
+  .copy svg{width:15px;height:15px}
+  .copy.done{color:#7be3a0;border-color:rgba(123,227,160,.4);background:rgba(123,227,160,.1)}
+  .bubble.out .copy,.bubble.voice .copy{top:11px;right:9px;transform:none;width:27px;height:27px}
+  .bubble.out .copy svg,.bubble.voice .copy svg{width:13px;height:13px}
+
+  .niches{display:grid;gap:12px}
+  .niche{padding:18px 20px;border-radius:var(--radius-sm);background:var(--glass);border:1px solid var(--edge)}
+  .niche h4{font-size:15px;font-weight:600;letter-spacing:-.01em;margin-bottom:10px;display:flex;align-items:center;gap:9px}
+  .niche h4 .ic{font-size:17px}
+  .niche .v{font-size:13.5px;color:var(--text-2);margin:5px 0;display:flex;gap:9px}
+  .niche .v .k{flex:0 0 78px;color:var(--text-3);font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:600;padding-top:2px}
+  .niche .v em{font-style:normal;color:var(--text)}
+
+  .obj{display:grid;gap:12px}
+  .o{padding:18px 20px;border-radius:var(--radius-sm);background:var(--glass);border:1px solid var(--edge)}
+  .o .q{font-size:14.5px;font-weight:600;color:var(--text);margin-bottom:11px;display:flex;gap:9px;align-items:baseline}
+  .o .q .lab{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#ff9a9a;background:rgba(255,90,90,.1);border:1px solid rgba(255,120,120,.2);padding:3px 8px;border-radius:7px}
+  .o .killer{color:var(--warm)}
+  .o .killer .lab{color:var(--warm);background:rgba(255,212,114,.1);border-color:rgba(255,212,114,.28)}
+
+  .rel-block .rh{font-size:14.5px;font-weight:600;margin-bottom:11px;display:flex;gap:8px;align-items:center}
+  .rel-block .rh .star{color:var(--text-3);font-size:12px;font-weight:500}
+  .rstep{font-size:12px;font-weight:700;color:var(--accent);margin:11px 0 7px;letter-spacing:.03em}
+  .rstep.bk{color:var(--warm)}
+
+  .msg{position:relative;background:rgba(255,255,255,.045);border:1px solid var(--edge);border-radius:var(--radius-sm);padding:16px 50px 16px 18px;font-size:15px;line-height:1.55;color:var(--text);white-space:pre-wrap}
+
+  .vtable{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.07);border:1px solid var(--edge);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:8px}
+  .vtable .cell{background:rgba(12,14,20,.5);padding:13px 16px;font-size:14px}
+  .vtable .head{background:rgba(255,255,255,.04);font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+  .vtable .ban{color:#ff9a9a}.vtable .ok{color:#7be3a0}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .pill{font-size:13px;color:var(--text-2);padding:7px 13px;border-radius:100px;background:var(--glass);border:1px solid var(--edge)}
+  .style-list{list-style:none;display:grid;gap:10px;margin-top:6px}
+  .style-list li{font-size:14.5px;color:var(--text-2);display:flex;gap:11px}
+  .style-list li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:var(--accent);margin-top:9px}
+  .group-title{font-size:14px;font-weight:600;color:var(--text);margin:22px 0 11px;letter-spacing:-.01em}
+  .group-title:first-child{margin-top:0}
+
+  footer{text-align:center;margin-top:80px;padding-top:30px;border-top:1px solid var(--edge);color:var(--text-3);font-size:12.5px}
+  footer .fm{display:inline-flex;align-items:center;gap:9px;margin-bottom:10px;font-weight:600;color:var(--text-2);font-size:13.5px}
+  footer .fm .dot{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--warm))}
+
+  @media(max-width:560px){
+    .vtable{grid-template-columns:1fr}
+    .vtable .head:nth-child(2){display:none}
+    .bubble{max-width:92%}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="mark"><span class="dot"></span> Vendre sur Snap</div>
+  <div class="tag">FIRST · Webfly</div>
+</header>
+
+<main>
+
+  <div class="hero reveal">
+    <h1>Comment vendre<br>sur Snap — <span class="first">FIRST</span></h1>
+    <p class="ethos">Tu commences comme un client. Tu lui refais son flyer gratuit, il voit la différence tout seul, et c'est <b style="color:var(--text)">lui</b> qui décide. Tu forces jamais.</p>
+    <div class="meta"><b>À suivre dans l'ordre.</b>&nbsp;Tu passes à l'étape d'après seulement quand il a répondu.</div>
+  </div>
+
+  <!-- REGLES -->
+  <section class="reveal">
+    <div class="eyebrow">Les règles de base</div>
+    <h2>Les 7 règles à toujours suivre</h2>
+    <p class="sub">Si t'en oublies une, ça marche pas.</p>
+    <ol class="princ card" style="margin-top:22px">
+      <li><div class="t"><b>Commence comme un client — demande son flyer.</b><p>Pas comme un vendeur, sinon il répond jamais. Demander son flyer/ses tarifs, c'est ce que fait quelqu'un qui veut acheter → il répond.</p></div></li>
+      <li><div class="t"><b>Montre, ne liste jamais.</b><p>Son flyer refait, la comparaison, le pack — tout en images. Si tu récites ce que contient le pack, on dirait un devis et ça casse l'envie.</p></div></li>
+      <li><div class="t"><b>C'est lui qui décide.</b><p>Tu l'amènes au constat avec les vocaux, tu t'arrêtes, tu le laisses réagir. Et tu demandes « tu veux voir ? », jamais « tu achètes ? ». Tu forces jamais.</p></div></li>
+      <li><div class="t"><b>Pas de gros pavés → des vocaux.</b><p>Sur Snap le texte s'empile en mur. Les gros trucs (le calcul, les arguments), tu les dis en vocal court. Plus léger, plus convaincant.</p></div></li>
+      <li><div class="t"><b>Parle d'argent perdu, pas du joli.</b><p>Ce qu'il perd chaque mois à cause de son image. Le prix arrive après — il paraît tout petit à côté.</p></div></li>
+      <li><div class="t"><b>Promets jamais un truc faux.</b><p>Jamais « rentabilisé dès la 1re vente » (un parfum à 30€ ne l'est pas). Tu rappelles juste tout ce qu'il laisse filer.</p></div></li>
+      <li><div class="t"><b>Relance — c'est là que ça se gagne.</b><p>La plupart répondent au 2e ou 3e message, pas au 1er. Et ton compte Snap doit faire vrai : photo, prénom, l'air d'une vraie personne.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- A QUI -->
+  <section class="reveal">
+    <div class="eyebrow">À qui on écrit</div>
+    <h2>On choisit pas un métier,<br>on choisit le bon compte</h2>
+    <p class="sub">N'importe quel métier. Ce qui compte, c'est ces 3 choses réunies.</p>
+    <div class="card" style="margin-top:22px">
+      <div class="sig">
+        <div class="row"><span class="num">1</span><div><b>Il poste déjà</b> (sur Snap ou Insta). <span>→ il croit aux réseaux, on peut le joindre, et il sent déjà que ça marche pas fort.</span></div></div>
+        <div class="row"><span class="num">2</span><div><b>Ses images sont moches mais réparables</b> (logo fait sur Canva, photos au téléphone, tout dans tous les sens). <span>→ le problème se voit tout de suite.</span></div></div>
+        <div class="row"><span class="num">3</span><div><b>Un vrai business qui tourne, encore jeune.</b> <span>→ il a les 197€, il décide vite, il a pas déjà une agence.</span></div></div>
+      </div>
+      <div class="neg"><b>On laisse tomber :</b> ceux qui ont déjà une belle image ou une agence · les comptes morts · les grosses boîtes (trop long) · les métiers où l'image change rien (genre dépanneur).</div>
+    </div>
+  </section>
+
+  <!-- LES MESSAGES -->
+  <section class="reveal">
+    <div class="eyebrow">La conversation</div>
+    <h2>Le déroulé, prêt à copier</h2>
+    <p class="sub">Voilà comment se passe une discussion, étape par étape. Appuie sur l'icône de tes messages (à droite) pour les copier. Les 🎤 sont des vocaux : tu lis le texte à voix haute. Remplis les [crochets].</p>
+    <div class="card" style="margin-top:22px">
+      <div class="thread">
+
+        <div class="phase-div">1 · Dis bonjour (comme un client)</div>
+        <div class="bubble out"><span class="txt">wsh ça va ?</span><button class="copy" aria-label="Copier"></button></div>
+        <div class="bubble in">ça va et toi</div>
+        <div class="bubble out"><span class="txt">tranquille 🙏 dis, t'aurais un flyer avec tes prestations / tes tarifs ?</span><button class="copy" aria-label="Copier"></button></div>
+        <div class="bubble in">ouais tiens 📎</div>
+
+        <div class="phase-div">2 · Le petit oui</div>
+        <div class="bubble out"><span class="txt">merci 🙏 ça te dérange si je te le refais vite fait, gratuit ? j'ai un truc à te montrer 👀</span><button class="copy" aria-label="Copier"></button></div>
+        <div class="bubble in">vas-y</div>
+        <div class="hint">S'il dit « non c'est bon » → il est fermé, tu le laisses, t'as rien perdu.</div>
+
+        <div class="phase-div">3 · Montre la différence</div>
+        <div class="snapchip">📸 Son flyer (celui qu'il vient d'envoyer)</div>
+        <div class="snapchip">📸 Ta version refaite avec l'outil</div>
+        <div class="bubble out"><span class="txt">si un client cherchait un [secteur] et tombait sur ces deux-là, lequel il choisit ? 👀</span><button class="copy" aria-label="Copier"></button></div>
+        <div class="bubble in">le 2e clairement</div>
+
+        <div class="phase-div">4 · Les arguments (en vocaux courts)</div>
+        <div class="bubble out"><span class="txt">voilà 🤝</span><button class="copy" aria-label="Copier"></button></div>
+        <div class="bubble voice"><div class="vhead"><span class="vplay">▶</span><span class="vbar"></span><span class="vdur">0:10</span></div><span class="txt">écoute, dans la vraie vie c'est pareil : les gens cherchent un [secteur], ils tombent sur toi ET tes concurrents, et ils prennent celui qui a l'air le plus sérieux. là t'es un choix parmi d'autres, pas LE choix évident.</span><button class="copy" aria-label="Copier"></button></div>
+        <div class="bubble voice"><div class="vhead"><span class="vplay">▶</span><span class="vbar"></span><span class="vdur">0:08</span></div><span class="txt">et ça veut dire qu'en ce moment t'as des clients qui partent chez le voisin tous les jours. pas parce qu'il est meilleur que toi — juste parce que son image inspire plus confiance.</span><button class="copy" aria-label="Copier"></button></div>
+        <div class="bubble voice"><div class="vhead"><span class="vplay">▶</span><span class="vbar"></span><span class="vdur">0:15</span></div><span class="txt">et tiens, j'ai vu tes tarifs, t'es genre à [X] le panier. admettons 10 personnes qui cherchent ton truc : aujourd'hui t'en prends 2-3. avec une image qui inspire confiance direct, t'es à 5-6. c'est 3 ventes de plus par semaine, fois [X]… ça fait dans les [montant] par mois qui partent ailleurs. juste à cause de l'image.</span><button class="copy" aria-label="Copier"></button></div>
+        <div class="hint">Là tu t'arrêtes. Tu laisses le silence faire le travail. (Avant le 3e vocal, regarde ses tarifs sur le flyer reçu et estime son panier toi-même.)</div>
+        <div class="bubble in">ah ouais c'est clair… / merde t'as pas tort</div>
+
+        <div class="phase-div">5 · Le pack (seulement après sa réaction)</div>
+        <div class="bubble out"><span class="txt">bah c'est exactement ça qu'on fait 🤝 tout ton univers refait, pas juste un flyer</span><button class="copy" aria-label="Copier"></button></div>
+        <div class="bubble out"><span class="txt">tu veux voir à quoi ça ressemble ?</span><button class="copy" aria-label="Copier"></button></div>
+        <div class="bubble in">vas-y</div>
+        <div class="snapchip">📸 Un pack déjà fait pour son métier (logo, cartes, flyer, site)</div>
+        <div class="bubble out"><span class="txt">voilà le genre. 197€ une fois, livré en 24h — à côté de tout ce que tu laisses filer chaque mois, y'a pas photo</span><button class="copy" aria-label="Copier"></button></div>
+        <div class="bubble out"><span class="txt">je te prépare le tien pour demain ?</span><button class="copy" aria-label="Copier"></button></div>
+
+      </div>
+      <div class="thread-note">💡 Garde un beau pack de démo prêt pour chaque métier (location, resto, lavage auto, beauté, coach…). Une fois faits, tu les réutilises pour tout le monde.</div>
+    </div>
+  </section>
+
+  <!-- S'IL REPOND PLUS -->
+  <section class="reveal">
+    <div class="eyebrow">S'il répond plus</div>
+    <h2>Quand il te laisse en vu</h2>
+    <p class="sub">2 messages maximum, espacés. Jamais « alors ?? ». Toujours gentil et sûr de toi. Après le 2e, tu lâches.</p>
+    <div class="card" style="margin-top:22px">
+      <div class="rel-block">
+        <div class="rh">S'il disparaît au 1er message <span class="star">· le cas le plus fréquent</span></div>
+        <div class="rstep">Message 1 · 2-3 jours après</div>
+        <div class="msg"><span class="txt">yo, tjs chaud de me montrer ton flyer ? 👀</span><button class="copy" aria-label="Copier"></button></div>
+        <div class="rstep bk">Message 2 · 5-7 jours après · le dernier</div>
+        <div class="msg"><span class="txt">je te relance pas plus 🙏 si un jour tu veux que ton compte t'amène plus de clients, écris-moi 🤝</span><button class="copy" aria-label="Copier"></button></div>
+      </div>
+      <div class="rel-block" style="margin-top:22px;padding-top:20px;border-top:1px solid var(--edge)">
+        <div class="rh">S'il disparaît après la comparaison</div>
+        <div class="msg"><span class="txt">alors, t'en penses quoi du nouveau ? 👀</span><button class="copy" aria-label="Copier"></button></div>
+      </div>
+      <div class="rel-block" style="margin-top:22px;padding-top:20px;border-top:1px solid var(--edge)">
+        <div class="rh">S'il disparaît après le prix</div>
+        <div class="rstep">Message 1 · 2 jours après</div>
+        <div class="msg"><span class="txt">yo tjs chaud pour le pack ? je garde le prix de lancement encore un peu 🤝</span><button class="copy" aria-label="Copier"></button></div>
+        <div class="rstep bk">Message 2 · 5 jours après · le dernier</div>
+        <div class="msg"><span class="txt">ok je te laisse 🙏 si tu changes d'avis c'est là, bonne route 🚀</span><button class="copy" aria-label="Copier"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SES EXCUSES -->
+  <section class="reveal">
+    <div class="eyebrow">S'il hésite</div>
+    <h2>Quoi répondre à ses excuses</h2>
+    <p class="sub">Tu défends jamais le produit. Tu lui rappelles ce qu'il perd, ou tu trouves sa vraie raison.</p>
+    <div class="obj" style="margin-top:22px">
+      <div class="o"><div class="q"><span class="lab">Trop cher</span> « C'est cher, 197€ quand même »</div><div class="msg"><span class="txt">197€ une fois, contre tout ce que tu laisses filer chaque mois parce que ton image fait pas le poids. y'a pas photo 🤷‍♂️</span><button class="copy" aria-label="Copier"></button></div></div>
+      <div class="o"><div class="q killer"><span class="lab">La pire</span> « Je vais réfléchir / je te redis »</div><div class="msg"><span class="txt">Carrément 🤝 juste pour savoir — c'est le prix, le moment, ou t'es pas sûr que ça va changer quelque chose pour toi ?</span><button class="copy" aria-label="Copier"></button></div></div>
+      <div class="o"><div class="q"><span class="lab">Pas d'argent</span> « J'ai pas le budget là »</div><div class="msg"><span class="txt">Je comprends. Sache juste que c'est 197€ le temps du lancement, après ça passe à 497€. Quand t'es prêt tu me fais signe 🤝</span><button class="copy" aria-label="Copier"></button></div></div>
+      <div class="o"><div class="q"><span class="lab">A déjà un logo</span> « J'ai déjà un logo »</div><div class="msg"><span class="txt">Ouais j'ai vu — mais FIRST c'est pas juste un logo, c'est tout l'ensemble qui va avec : couleurs, cartes, photos, site. C'est ça qui te fait passer pour une vraie marque, pas un joli logo tout seul.</span><button class="copy" aria-label="Copier"></button></div></div>
+      <div class="o"><div class="q"><span class="lab">Pas le temps</span> « J'ai pas le temps »</div><div class="msg"><span class="txt">C'est justement ça le truc — toi t'as rien à faire. 2 min de questions, je m'occupe de tout, livré en 24h. Tu valides à la fin.</span><button class="copy" aria-label="Copier"></button></div></div>
+      <div class="o"><div class="q"><span class="lab">Il se méfie</span> « C'est quoi le piège à 197€ ? »</div><div class="msg"><span class="txt">Zéro piège franchement. t'as déjà vu le niveau avec ton flyer que je t'ai refait — c'est exactement ça sur tout le pack. 197€ une fois, livré en 24h, c'est le prix de lancement (après ça passe à 497€). c'est tout.</span><button class="copy" aria-label="Copier"></button></div></div>
+    </div>
+  </section>
+
+  <!-- SELON LE METIER -->
+  <section class="reveal">
+    <div class="eyebrow">Selon le métier</div>
+    <h2>Les mêmes messages,<br>adaptés à 5 métiers</h2>
+    <p class="sub">Le pack de démo à montrer / ce qui le touche s'il en parle / ce qu'il a envie d'imaginer.</p>
+    <div class="niches" style="margin-top:22px">
+      <div class="niche"><h4><span class="ic">🚗</span> Location de voitures</h4>
+        <div class="v"><span class="k">Pack démo</span><em>belle photo de voiture + logo propre + cartes</em></div>
+        <div class="v"><span class="k">Son souci</span><em>« tes clients te demandent toujours une remise — pas parce que t'es cher, mais parce que ton image rassure pas assez pour payer plein pot »</em></div>
+        <div class="v"><span class="k">Son rêve</span><em>« une agence qui a l'air d'un vrai pro, pas d'un particulier qui loue sa caisse »</em></div></div>
+      <div class="niche"><h4><span class="ic">🍔</span> Restaurant</h4>
+        <div class="v"><span class="k">Pack démo</span><em>logo + menu + belle photo d'un plat</em></div>
+        <div class="v"><span class="k">Son souci</span><em>« il compare les photos sur Google — les tiennes font téléphone, celles d'en face font pro, il y va »</em></div>
+        <div class="v"><span class="k">Son rêve</span><em>« des plats qui donnent faim direct, un menu qu'on a envie de garder »</em></div></div>
+      <div class="niche"><h4><span class="ic">🚿</span> Lavage auto</h4>
+        <div class="v"><span class="k">Pack démo</span><em>belles photos de voitures lavées + logo</em></div>
+        <div class="v"><span class="k">Son souci</span><em>« le voisin fait payer 45€ ce que tu fais à 25€ — juste parce qu'il a une vraie image »</em></div>
+        <div class="v"><span class="k">Son rêve</span><em>« un endroit qui fait haut de gamme, pas un tuyau dans un garage »</em></div></div>
+      <div class="niche"><h4><span class="ic">💅</span> Institut de beauté</h4>
+        <div class="v"><span class="k">Pack démo</span><em>photos douces et propres + logo + cartes</em></div>
+        <div class="v"><span class="k">Son souci</span><em>« tes clientes payent un soin 35€ chez toi et 60€ ailleurs pour le même — parce que là-bas ça fait plus chic »</em></div>
+        <div class="v"><span class="k">Son rêve</span><em>« un institut qui fait envie de réserver direct »</em></div></div>
+      <div class="niche"><h4><span class="ic">💪</span> Coach</h4>
+        <div class="v"><span class="k">Pack démo</span><em>photos qui font sérieux et pro + logo</em></div>
+        <div class="v"><span class="k">Son souci</span><em>« plein de gens intéressés, peu qui payent — personne lâche 500€ à un compte qui fait amateur »</em></div>
+        <div class="v"><span class="k">Son rêve</span><em>« ton image qui te fait passer pour LA référence »</em></div></div>
+    </div>
+  </section>
+
+  <!-- LES MOTS -->
+  <section class="reveal">
+    <div class="eyebrow">Les mots</div>
+    <h2>Les bons mots<br>et les mauvais</h2>
+    <div class="card" style="margin-top:22px">
+      <div class="group-title">❌ À ne jamais dire</div>
+      <div class="vtable">
+        <div class="cell head">Dis pas…</div><div class="cell head">Dis plutôt…</div>
+        <div class="cell ban">« je peux t'aider à… »</div><div class="cell ok">« y'a un truc que tu vois pas »</div>
+        <div class="cell ban">« vous êtes intéressé ? »</div><div class="cell ok">tu parles relax, comme à un pote</div>
+        <div class="cell ban">« notre agence propose… »</div><div class="cell ok">« c'est ce que je fais pour les [secteur] »</div>
+        <div class="cell ban">« vous avez 2 minutes ? »</div><div class="cell ok">jamais demander son temps, tu montres un truc</div>
+        <div class="cell ban">« j'ai une offre / promo »</div><div class="cell ok">« le pack »</div>
+        <div class="cell ban">« rentabilisé dès la 1re vente »</div><div class="cell ok">« à côté de tout ce que tu laisses filer »</div>
+      </div>
+
+      <div class="group-title">✅ Des phrases qui marchent</div>
+      <div class="pills">
+        <span class="pill">Les gens qui tombent sur ton compte</span>
+        <span class="pill">Ils passent au compte d'à côté</span>
+        <span class="pill">Ils te choisissent toi</span>
+        <span class="pill">LE choix évident, pas un choix parmi d'autres</span>
+        <span class="pill">Tu perds des clients tous les jours</span>
+        <span class="pill">Ce que tu laisses filer chaque mois</span>
+      </div>
+
+      <div class="group-title">🎨 Comment parler</div>
+      <ul class="style-list">
+        <li>Relax, comme un message vocal Snap</li>
+        <li>Sûr de toi, jamais hautain ni lèche-bottes</li>
+        <li>Des phrases courtes ; les gros blocs → en vocal</li>
+        <li>1 ou 2 emojis max (🤝 🤷‍♂️ 👀)</li>
+        <li>Tu diriges sa pensée, puis tu le laisses décider — c'est lui qui conclut</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fm"><span class="dot"></span> Webfly</div>
+    <div>Comment vendre sur Snap — FIRST</div>
+  </footer>
+
+</main>
+
+<script>
+  document.documentElement.className = "js";
+
+  (function(){
+    var els = document.querySelectorAll(".reveal");
+    if(!("IntersectionObserver" in window)){ els.forEach(function(e){e.classList.add("in")}); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    },{threshold:.1, rootMargin:"0px 0px -6% 0px"});
+    els.forEach(function(e){io.observe(e)});
+  })();
+
+  var COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
+  var CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>';
+
+  function fallbackCopy(text){
+    var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; ta.style.top="0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  document.querySelectorAll(".copy").forEach(function(btn){
+    btn.innerHTML = COPY_ICON;
+    btn.addEventListener("click", function(){
+      var box = btn.closest(".bubble") || btn.closest(".msg");
+      var node = box ? box.querySelector(".txt") : null;
+      var txt = node ? node.innerText : (box ? box.innerText : "");
+      var done = function(){ btn.classList.add("done"); btn.innerHTML=CHECK_ICON; setTimeout(function(){ btn.classList.remove("done"); btn.innerHTML=COPY_ICON; },1600); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done).catch(function(){ fallbackCopy(txt); done(); });
+      } else { fallbackCopy(txt); done(); }
+    });
+  });
+</script>
+
+</body>
+</html>
